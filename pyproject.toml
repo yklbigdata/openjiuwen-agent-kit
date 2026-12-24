@@ -10,13 +10,25 @@ license = "Apache-2.0"
 dependencies = []
 
 [project.optional-dependencies]
-agents = ["openjiuwen>=0.1.20.post1"]
+agents = ["openjiuwen>=0.1.20.post1", "httpx>=0.27"]
+eval = ["openjiuwen[observability]>=0.1.20.post1", "opentelemetry-exporter-otlp-proto-common", "opentelemetry-sdk<1.46"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "skills/openjiuwen-citation-gate-team/citation_gate.py" = "citation_gate.py"
 "skills/openjiuwen-tool-output-guard/tool_output_guard.py" = "tool_output_guard.py"
 "skills/openjiuwen-compat-preflight/compat_preflight.py" = "compat_preflight.py"
+"plugins/openjiuwen-memory-safe-plugin/memory_safe.py" = "memory_safe.py"
+"plugins/openjiuwen-eval-holdout-plugin/eval_holdout.py" = "eval_holdout.py"
+"plugins/openjiuwen-snapshot-paginator-plugin/snapshot_paginator.py" = "snapshot_paginator.py"
 
 [tool.pytest.ini_options]
-pythonpath = ["skills/openjiuwen-citation-gate-team", "skills/openjiuwen-tool-output-guard", "skills/openjiuwen-compat-preflight", "scripts"]
+pythonpath = [
+  "skills/openjiuwen-citation-gate-team",
+  "skills/openjiuwen-tool-output-guard",
+  "skills/openjiuwen-compat-preflight",
+  "plugins/openjiuwen-memory-safe-plugin",
+  "plugins/openjiuwen-eval-holdout-plugin",
+  "plugins/openjiuwen-snapshot-paginator-plugin",
+  "scripts",
+]
 addopts = "-p no:cacheprovider"

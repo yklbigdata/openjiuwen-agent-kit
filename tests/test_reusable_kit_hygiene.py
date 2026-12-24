@@ -24,12 +24,13 @@ def test_scan_rejects(tmp_path):
         pack.scan(tmp_path)
 
 
-@pytest.mark.parametrize("name", pack.PACKAGES)
-def test_metadata(name, tmp_path):
-    source = pack.ROOT / "skills" / name
+@pytest.mark.parametrize("group,name", list(pack.PACKAGES))
+def test_metadata(group, name, tmp_path):
+    source = pack.ROOT / group / name
     pack.validate(source)
-    target = tmp_path / name
-    target.mkdir()
+    group_dir = tmp_path / group
+    target = group_dir / name
+    target.mkdir(parents=True)
     for file in ("manifest.json", "SKILL.md"):
         content = (source / file).read_text(encoding="utf-8")
         if file == "SKILL.md":
@@ -43,13 +44,17 @@ def test_zip(tmp_path):
     command = [sys.executable, pack.__file__, "--output", str(tmp_path)]
     output = subprocess.check_output(command, text=True)
     assert output == subprocess.check_output(command, text=True)
-    assert len(list(tmp_path.glob("*.zip"))) == 3
-    for name, (kind, module) in pack.PACKAGES.items():
+    assert len(list(tmp_path.glob("*.zip"))) == len(pack.PACKAGES)
+    assert (tmp_path / "SHA256SUMS").is_file()
+    for (group, name), (kind, module) in pack.PACKAGES.items():
         file = tmp_path / (name + ".zip")
         assert hashlib.sha256(file.read_bytes()).hexdigest() in output
         with ZipFile(file) as archive:
             assert archive.testzip() is None
-            assert json.loads(archive.read("manifest.json"))["package_type"] == kind
+            manifest = json.loads(archive.read("manifest.json"))
+            assert manifest["package_type"] == kind
+            if group == "plugins":
+                assert manifest["id"] == name
             assert {module, "LICENSE", "README.md"} <= set(archive.namelist())
             assert "SKILL.md" not in archive.namelist()
             assert all((item.external_attr >> 16) == 0o100644 for item in archive.infolist())

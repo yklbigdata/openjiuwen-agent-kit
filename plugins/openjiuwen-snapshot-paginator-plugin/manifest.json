@@ -1,0 +1,11 @@
+{
+  "id": "openjiuwen-snapshot-paginator-plugin",
+  "name": "openjiuwen-snapshot-paginator-plugin",
+  "display_name": "openJiuwen 安全快照分页插件",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "package_type": "plugin",
+  "entrypoint": "snapshot_paginator.py",
+  "description": "面向任意 REST/知识库/搜索 Agent 的快照一致分页客户端与工具：保持 snapshot_id/ETag，遇 409 自动重启，429 遵守 Retry-After，503 显式 fail-closed，内置 SSRF、跨域重定向与响应上限防护。",
+  "tags": ["pagination", "snapshot", "ssrf", "retry", "plugin"]
+}

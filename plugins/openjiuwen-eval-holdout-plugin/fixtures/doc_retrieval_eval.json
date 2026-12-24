@@ -1,0 +1,21 @@
+{
+  "domain": "doc_retrieval",
+  "description": "企业文档检索相关性相似度阈值调优（合成公开示例）",
+  "group_key": "group_id",
+  "items": [
+    {"id": "d-01", "group_id": "doc-1", "score": 0.89, "label": true},
+    {"id": "d-02", "group_id": "doc-1", "score": 0.62, "label": false},
+    {"id": "d-03", "group_id": "doc-2", "score": 0.76, "label": true},
+    {"id": "d-04", "group_id": "doc-2", "score": 0.58, "label": false},
+    {"id": "d-05", "group_id": "doc-3", "score": 0.84, "label": true},
+    {"id": "d-06", "group_id": "doc-3", "score": 0.47, "label": false},
+    {"id": "d-07", "group_id": "doc-4", "score": 0.73, "label": true},
+    {"id": "d-08", "group_id": "doc-4", "score": 0.64, "label": false},
+    {"id": "d-09", "group_id": "doc-5", "score": 0.92, "label": true},
+    {"id": "d-10", "group_id": "doc-5", "score": 0.55, "label": false},
+    {"id": "d-11", "group_id": "doc-6", "score": 0.71, "label": true},
+    {"id": "d-12", "group_id": "doc-6", "score": 0.41, "label": false},
+    {"id": "d-13", "group_id": "doc-7", "score": 0.80, "label": true},
+    {"id": "d-14", "group_id": "doc-7", "score": 0.60, "label": false}
+  ]
+}
