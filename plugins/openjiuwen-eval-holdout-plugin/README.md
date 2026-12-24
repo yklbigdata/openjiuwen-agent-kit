@@ -5,7 +5,7 @@
 ## 为什么需要本插件
 
 - 随机切分样本容易让同一文档/工单/会话同时进入训练集与测试集，虚高指标。
-- `openjiuwen==0.1.20.post1` 默认安装下导入 `openjiuwen.rsi` 会因缺少 `opentelemetry.exporter` 失败（`#4193` / `#4366`）。本插件直接调用 `openjiuwen.agent_evolving.evaluator.evaluator.MetricEvaluator`。
+- `openjiuwen==0.1.20.post1` 默认安装下导入 `openjiuwen.rsi` 会因缺少 `opentelemetry.exporter` 失败（`#4193` / `#4366`）。本插件直接调用 `openjiuwen.agent_evolving.evaluator.evaluator.MetricEvaluator`（注：干净 Linux 环境若 `openjiuwen==0.1.20.post1` 仍触发 `otlp_codec.py:14` 缺包，请补充安装 `openjiuwen[observability]` 与 `opentelemetry-exporter-otlp-proto-common`，并约束 `opentelemetry-sdk<1.46` 以避开 `#4382`）。
 
 ## 快速使用
 
