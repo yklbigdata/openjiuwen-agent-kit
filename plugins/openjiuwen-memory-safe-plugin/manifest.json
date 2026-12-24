@@ -1,0 +1,13 @@
+{
+  "package_type": "plugin",
+  "id": "openjiuwen-memory-safe-plugin",
+  "version": "1.0.0",
+  "display_name": "记忆安全读写",
+  "description": "为旧版记忆索引修复变长 ID 追踪和进程内并发写入，并核验变量更新",
+  "tags": [
+    "记忆",
+    "一致性"
+  ],
+  "license": "Apache-2.0",
+  "entrypoint": "memory_safe.py"
+}

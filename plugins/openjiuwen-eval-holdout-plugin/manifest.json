@@ -1,0 +1,13 @@
+{
+  "package_type": "plugin",
+  "id": "openjiuwen-eval-holdout-plugin",
+  "version": "1.0.0",
+  "display_name": "分组留出评测",
+  "description": "按实体分组隔离训练与测试，通过真实指标评估阈值，防止评测泄漏",
+  "tags": [
+    "评测",
+    "防泄漏"
+  ],
+  "license": "Apache-2.0",
+  "entrypoint": "eval_holdout.py"
+}

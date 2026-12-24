@@ -10,7 +10,7 @@ license = "Apache-2.0"
 dependencies = []
 
 [project.optional-dependencies]
-agents = ["openjiuwen>=0.1.20.post1"]
+agents = ["openjiuwen>=0.1.20.post1", "httpx>=0.27,<1", "opentelemetry-exporter-otlp-proto-common>=1.20,<2"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "skills/openjiuwen-citation-gate-team/citation_gate.py" = "citation_gate.py"
@@ -18,5 +18,5 @@ agents = ["openjiuwen>=0.1.20.post1"]
 "skills/openjiuwen-compat-preflight/compat_preflight.py" = "compat_preflight.py"
 
 [tool.pytest.ini_options]
-pythonpath = ["skills/openjiuwen-citation-gate-team", "skills/openjiuwen-tool-output-guard", "skills/openjiuwen-compat-preflight", "scripts"]
+pythonpath = ["skills/openjiuwen-citation-gate-team", "skills/openjiuwen-tool-output-guard", "skills/openjiuwen-compat-preflight", "scripts", "plugins/openjiuwen-memory-safe-plugin", "plugins/openjiuwen-eval-holdout-plugin", "plugins/openjiuwen-snapshot-paginator-plugin"]
 addopts = "-p no:cacheprovider"

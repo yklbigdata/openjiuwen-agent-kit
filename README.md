@@ -1,24 +1,32 @@
 # openJiuwen 通用智能体工具包
 
-三项资产可以独立复制。引用审核用本地规则驱动两个 ReActAgent，工具护栏在模型下一轮读取前清理工具输出，兼容性诊断只需 Python 标准库即可启动。
+独立公开源码仓库，Apache-2.0；三项既有 Skill / SwarmSkill 和三项新 `agent-plugin` 均可跨项目复用。CI `verify` 在 Python 3.12 运行单测、卫生检查与六个独立 ZIP 的打包校验；平台实际审核结果以 Agentic Hub 为准。
 
-## 接入 Agentic Hub
+## 两种接入方式
 
-1. 将本目录内容放在独立 Git 仓库根目录，确保 main 分支下直接存在 skills 目录，仅提交源码、文档、清单和夹具。禁止符号链接。
-2. 在 [Agentic Hub](https://agentichub.openjiuwen.com/) 打开「个人中心 → Git 源 → 从 Git 仓库批量接入」，填入可访问的仓库地址，分支选 main，技能根目录填 skills。
-3. 核对三个目录名和预览类型。引用审核是 Swarm Skill，其余为 Skill。单独发布专家团或插件时使用下方脚本生成的 ZIP，引用审核选专家团，其余选插件。ZIP 根目录保留 manifest.json，排除 SKILL.md 以免类型冲突。
+- **Git 源批量接入**：在 [Agentic Hub](https://agentichub.openjiuwen.com/) 「个人中心 → Git 源 → 从 Git 仓库批量接入」选本仓库、`main` 分支，技能根目录填 `skills`。保留原有三个资产及其 Skill / SwarmSkill 分类。
+- **插件页签上传**：执行 `python scripts/pack_and_verify.py --output /tmp/agentichub_dist`，在插件页签分别上传 `plugins/` 下三个插件的独立 ZIP；现有工具输出护栏和兼容性预检也可作为插件独立上传。引用核验专家团 ZIP 在专家团页签上传。每个 ZIP 根目录含 `manifest.json`，清单位于 `SHA256SUMS`。
+
+## 资产
+
+| 目录 | 用途 |
+|---|---|
+| `skills/openjiuwen-citation-gate-team` | 两个专家角色核验引用和来源层级 |
+| `skills/openjiuwen-tool-output-guard` | 在下一轮模型读取前脱敏工具结果 |
+| `skills/openjiuwen-compat-preflight` | 离线检查运行时兼容性 |
+| `plugins/openjiuwen-memory-safe-plugin` | 修复旧版记忆索引变长 ID 丢失（#4367）及单进程并发追踪键覆盖（#4109），并核验变量写入 |
+| `plugins/openjiuwen-eval-holdout-plugin` | 分组切分，阻止留出集泄漏并诚实报告阈值调优；不导入 `rsi`（#4193 / #4366） |
+| `plugins/openjiuwen-snapshot-paginator-plugin` | 一致快照分页、有限重试、失败关闭和 SSRF 边界 |
 
 ## 本地验证
 
-使用 Python 3.11+，在仓库根目录执行。验证基线为 openjiuwen 0.1.20.post1。
-
 ```sh
 python -m pip install '.[agents]' pytest
-python -m pytest tests -v
-python scripts/pack_and_verify.py --output ../kit-dist
-python skills/openjiuwen-compat-preflight/compat_preflight.py --json
+pytest -v tests
+python scripts/pack_and_verify.py --output /tmp/agentichub_dist
+cd /tmp/agentichub_dist && sha256sum -c SHA256SUMS
 ```
 
-脚本检查名称、角色、清单、项目专属词、常见密钥特征和符号链接，输出三个可复现 ZIP 的 SHA-256。本地检查范围见[发布指南](https://github.com/openJiuwen-ai/skillhub/blob/develop/marketplace/publish-guide.md)，线上解析与审核结果以平台为准。每项资产的调用方式见其目录内的 README.md。
+`.[agents]` 补装 `httpx` 和 `opentelemetry-exporter-otlp-proto-common`。当前上游 `openjiuwen.agent_evolving` 会间接导入后者；仅安装 `openjiuwen>=0.1.20.post1` 时评测插件无法导入。内存包装器的写锁仅对同进程同事件循环有效；分页插件的 DNS 校验不能替代连接层固定解析，见各插件 README。
 
-按 Apache-2.0 发布，全文见 LICENSE。再分发请保留许可证、适用的归属声明并标注修改。
+按 Apache-2.0 发布，全文见 LICENSE。再分发保留许可证、适用署名并标注修改。

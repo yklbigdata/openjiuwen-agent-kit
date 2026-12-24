@@ -1,0 +1,13 @@
+{
+  "package_type": "plugin",
+  "id": "openjiuwen-snapshot-paginator-plugin",
+  "version": "1.0.0",
+  "display_name": "安全快照分页",
+  "description": "跨页保持快照一致性，限制重试与响应大小并阻止非公网抓取",
+  "tags": [
+    "分页",
+    "安全"
+  ],
+  "license": "Apache-2.0",
+  "entrypoint": "snapshot_paginator.py"
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "customer_id": "group-0",
+    "confidence": 0.087,
+    "positive": false
+  },
+  {
+    "customer_id": "group-0",
+    "confidence": 0.13,
+    "positive": false
+  },
+  {
+    "customer_id": "group-1",
+    "confidence": 0.174,
+    "positive": false
+  },
+  {
+    "customer_id": "group-1",
+    "confidence": 0.217,
+    "positive": false
+  },
+  {
+    "customer_id": "group-2",
+    "confidence": 0.261,
+    "positive": false
+  },
+  {
+    "customer_id": "group-2",
+    "confidence": 0.304,
+    "positive": false
+  },
+  {
+    "customer_id": "group-3",
+    "confidence": 0.348,
+    "positive": false
+  },
+  {
+    "customer_id": "group-3",
+    "confidence": 0.391,
+    "positive": false
+  },
+  {
+    "customer_id": "group-4",
+    "confidence": 0.435,
+    "positive": false
+  },
+  {
+    "customer_id": "group-4",
+    "confidence": 0.478,
+    "positive": false
+  },
+  {
+    "customer_id": "group-5",
+    "confidence": 0.522,
+    "positive": false
+  },
+  {
+    "customer_id": "group-5",
+    "confidence": 0.565,
+    "positive": true
+  },
+  {
+    "customer_id": "group-6",
+    "confidence": 0.609,
+    "positive": false
+  },
+  {
+    "customer_id": "group-6",
+    "confidence": 0.652,
+    "positive": false
+  },
+  {
+    "customer_id": "group-7",
+    "confidence": 0.696,
+    "positive": true
+  },
+  {
+    "customer_id": "group-7",
+    "confidence": 0.739,
+    "positive": true
+  },
+  {
+    "customer_id": "group-8",
+    "confidence": 0.783,
+    "positive": true
+  },
+  {
+    "customer_id": "group-8",
+    "confidence": 0.826,
+    "positive": true
+  },
+  {
+    "customer_id": "group-9",
+    "confidence": 0.87,
+    "positive": true
+  },
+  {
+    "customer_id": "group-9",
+    "confidence": 0.913,
+    "positive": true
+  }
+]
