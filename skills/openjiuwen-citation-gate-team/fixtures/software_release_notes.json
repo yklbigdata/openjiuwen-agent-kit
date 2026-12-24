@@ -1,0 +1,71 @@
+{
+  "source_tiers": {
+    "official_doc": 3,
+    "release_blog": 2,
+    "forum_post": 1
+  },
+  "evidence_items": [
+    {
+      "id": "official_doc",
+      "url": "https://example.org/official_doc",
+      "tier": "official_doc",
+      "text": "解析器支持 64 个线程"
+    },
+    {
+      "id": "release_blog",
+      "url": "https://example.org/release_blog",
+      "tier": "release_blog",
+      "text": "解析器支持 32 个线程"
+    },
+    {
+      "id": "forum_post",
+      "url": "https://example.org/forum_post",
+      "tier": "forum_post",
+      "text": "解析器支持 32 个线程"
+    }
+  ],
+  "prior_facts": [
+    "解析器支持 32 个线程"
+  ],
+  "candidates": [
+    {
+      "text": "最新 解析器支持 64 个线程",
+      "evidence_id": "official_doc",
+      "source_url": "https://example.org/official_doc"
+    },
+    {
+      "text": "解析器支持 32 个线程",
+      "evidence_id": "release_blog",
+      "source_url": "https://example.org/release_blog"
+    },
+    {
+      "text": "解析器支持 64 个线程"
+    },
+    {
+      "text": "解析器支持 64 个线程",
+      "evidence_id": "official_doc",
+      "source_url": "https://example.org/release_blog"
+    },
+    {
+      "text": "breakthrough 解析器支持 32 个线程",
+      "evidence_id": "release_blog",
+      "source_url": "https://example.org/release_blog"
+    },
+    {
+      "text": "解析器支持 32 个线程",
+      "evidence_id": "forum_post",
+      "source_url": "https://example.org/forum_post",
+      "claimed_tier": "official_doc"
+    },
+    {
+      "text": "官方一手 解析器支持 32 个线程",
+      "evidence_id": "forum_post",
+      "source_url": "https://example.org/forum_post"
+    },
+    {
+      "text": "首次 解析器支持 32 个线程",
+      "evidence_id": "release_blog",
+      "source_url": "https://example.org/release_blog"
+    }
+  ]
+}

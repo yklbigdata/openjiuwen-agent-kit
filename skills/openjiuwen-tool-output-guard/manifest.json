@@ -1,0 +1,9 @@
+{
+  "name": "openjiuwen-tool-output-guard",
+  "display_name": "工具输出护栏",
+  "description": "在工具调用后同步脱敏结果和模型消息",
+  "package_type": "plugin",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "entrypoint": "tool_output_guard.py"
+}

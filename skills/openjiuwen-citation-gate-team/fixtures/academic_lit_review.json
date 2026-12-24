@@ -1,0 +1,71 @@
+{
+  "source_tiers": {
+    "peer_reviewed": 3,
+    "preprint": 2,
+    "commentary": 1
+  },
+  "evidence_items": [
+    {
+      "id": "peer_reviewed",
+      "url": "https://example.org/peer_reviewed",
+      "tier": "peer_reviewed",
+      "text": "Study enrolled 160 participants"
+    },
+    {
+      "id": "preprint",
+      "url": "https://example.org/preprint",
+      "tier": "preprint",
+      "text": "Study enrolled 120 participants"
+    },
+    {
+      "id": "commentary",
+      "url": "https://example.org/commentary",
+      "tier": "commentary",
+      "text": "Study enrolled 120 participants"
+    }
+  ],
+  "prior_facts": [
+    "Study enrolled 120 participants"
+  ],
+  "candidates": [
+    {
+      "text": "最新 Study enrolled 160 participants",
+      "evidence_id": "peer_reviewed",
+      "source_url": "https://example.org/peer_reviewed"
+    },
+    {
+      "text": "Study enrolled 120 participants",
+      "evidence_id": "preprint",
+      "source_url": "https://example.org/preprint"
+    },
+    {
+      "text": "Study enrolled 160 participants"
+    },
+    {
+      "text": "Study enrolled 160 participants",
+      "evidence_id": "peer_reviewed",
+      "source_url": "https://example.org/preprint"
+    },
+    {
+      "text": "breakthrough Study enrolled 120 participants",
+      "evidence_id": "preprint",
+      "source_url": "https://example.org/preprint"
+    },
+    {
+      "text": "Study enrolled 120 participants",
+      "evidence_id": "commentary",
+      "source_url": "https://example.org/commentary",
+      "claimed_tier": "peer_reviewed"
+    },
+    {
+      "text": "官方一手 Study enrolled 120 participants",
+      "evidence_id": "commentary",
+      "source_url": "https://example.org/commentary"
+    },
+    {
+      "text": "首次 Study enrolled 120 participants",
+      "evidence_id": "preprint",
+      "source_url": "https://example.org/preprint"
+    }
+  ]
+}

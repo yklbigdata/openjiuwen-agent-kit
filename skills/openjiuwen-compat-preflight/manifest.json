@@ -1,0 +1,9 @@
+{
+  "name": "openjiuwen-compat-preflight",
+  "display_name": "兼容性预检",
+  "description": "离线检查当前解释器中的依赖和运行时行为",
+  "package_type": "plugin",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "entrypoint": "compat_preflight.py"
+}

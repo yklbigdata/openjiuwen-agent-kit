@@ -1,0 +1,9 @@
+{
+  "name": "openjiuwen-citation-gate-team",
+  "display_name": "引用核验专家团",
+  "description": "核查引用绑定、旧事实翻新和来源层级夸大",
+  "package_type": "agent_group",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "entrypoint": "citation_gate.py"
+}

@@ -1,0 +1,71 @@
+{
+  "source_tiers": {
+    "policy_doc": 3,
+    "internal_wiki": 2,
+    "chat_note": 1
+  },
+  "evidence_items": [
+    {
+      "id": "policy_doc",
+      "url": "https://example.org/policy_doc",
+      "tier": "policy_doc",
+      "text": "报销期限为 30 天"
+    },
+    {
+      "id": "internal_wiki",
+      "url": "https://example.org/internal_wiki",
+      "tier": "internal_wiki",
+      "text": "报销期限为 15 天"
+    },
+    {
+      "id": "chat_note",
+      "url": "https://example.org/chat_note",
+      "tier": "chat_note",
+      "text": "报销期限为 15 天"
+    }
+  ],
+  "prior_facts": [
+    "报销期限为 15 天"
+  ],
+  "candidates": [
+    {
+      "text": "最新 报销期限为 30 天",
+      "evidence_id": "policy_doc",
+      "source_url": "https://example.org/policy_doc"
+    },
+    {
+      "text": "报销期限为 15 天",
+      "evidence_id": "internal_wiki",
+      "source_url": "https://example.org/internal_wiki"
+    },
+    {
+      "text": "报销期限为 30 天"
+    },
+    {
+      "text": "报销期限为 30 天",
+      "evidence_id": "policy_doc",
+      "source_url": "https://example.org/internal_wiki"
+    },
+    {
+      "text": "breakthrough 报销期限为 15 天",
+      "evidence_id": "internal_wiki",
+      "source_url": "https://example.org/internal_wiki"
+    },
+    {
+      "text": "报销期限为 15 天",
+      "evidence_id": "chat_note",
+      "source_url": "https://example.org/chat_note",
+      "claimed_tier": "policy_doc"
+    },
+    {
+      "text": "官方一手 报销期限为 15 天",
+      "evidence_id": "chat_note",
+      "source_url": "https://example.org/chat_note"
+    },
+    {
+      "text": "首次 报销期限为 15 天",
+      "evidence_id": "internal_wiki",
+      "source_url": "https://example.org/internal_wiki"
+    }
+  ]
+}

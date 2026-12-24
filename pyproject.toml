@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openjiuwen-agent-kit"
+version = "1.0.0"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = []
+
+[project.optional-dependencies]
+agents = ["openjiuwen>=0.1.20.post1"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"skills/openjiuwen-citation-gate-team/citation_gate.py" = "citation_gate.py"
+"skills/openjiuwen-tool-output-guard/tool_output_guard.py" = "tool_output_guard.py"
+"skills/openjiuwen-compat-preflight/compat_preflight.py" = "compat_preflight.py"
+
+[tool.pytest.ini_options]
+pythonpath = ["skills/openjiuwen-citation-gate-team", "skills/openjiuwen-tool-output-guard", "skills/openjiuwen-compat-preflight", "scripts"]
+addopts = "-p no:cacheprovider"
