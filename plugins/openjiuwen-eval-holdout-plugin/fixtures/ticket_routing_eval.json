@@ -1,0 +1,23 @@
+{
+  "domain": "ticket_routing",
+  "description": "客服工单自动升级分诊置信度阈值调优（合成公开示例）",
+  "group_key": "group_id",
+  "items": [
+    {"id": "t-01", "group_id": "account-a", "score": 0.91, "label": true},
+    {"id": "t-02", "group_id": "account-a", "score": 0.82, "label": true},
+    {"id": "t-03", "group_id": "account-a", "score": 0.63, "label": false},
+    {"id": "t-04", "group_id": "account-b", "score": 0.78, "label": true},
+    {"id": "t-05", "group_id": "account-b", "score": 0.56, "label": false},
+    {"id": "t-06", "group_id": "account-b", "score": 0.44, "label": false},
+    {"id": "t-07", "group_id": "account-c", "score": 0.88, "label": true},
+    {"id": "t-08", "group_id": "account-c", "score": 0.68, "label": false},
+    {"id": "t-09", "group_id": "account-d", "score": 0.74, "label": true},
+    {"id": "t-10", "group_id": "account-d", "score": 0.59, "label": false},
+    {"id": "t-11", "group_id": "account-e", "score": 0.85, "label": true},
+    {"id": "t-12", "group_id": "account-e", "score": 0.49, "label": false},
+    {"id": "t-13", "group_id": "account-f", "score": 0.79, "label": true},
+    {"id": "t-14", "group_id": "account-f", "score": 0.66, "label": false},
+    {"id": "t-15", "group_id": "account-g", "score": 0.93, "label": true},
+    {"id": "t-16", "group_id": "account-g", "score": 0.52, "label": false}
+  ]
+}

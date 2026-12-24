@@ -17,7 +17,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install pytest "openjiuwen>=0.1.20.post1"
+          python -m pip install pytest httpx "openjiuwen>=0.1.20.post1" "opentelemetry-sdk<1.46"
       - name: Run standalone test suite
         run: pytest -v tests
       - name: Verify Agentic Hub packaging and hygiene

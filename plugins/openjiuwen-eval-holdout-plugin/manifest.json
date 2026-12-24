@@ -1,0 +1,11 @@
+{
+  "id": "openjiuwen-eval-holdout-plugin",
+  "name": "openjiuwen-eval-holdout-plugin",
+  "display_name": "openJiuwen 防泄漏留出集评测插件",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "package_type": "plugin",
+  "entrypoint": "eval_holdout.py",
+  "description": "基于 openjiuwen.agent_evolving.MetricEvaluator（绕开 #4366 openjiuwen.rsi 缺包陷阱），提供按组防泄漏切分、仅训练集阈值搜索与留出集基线/调优诚实对比报告。",
+  "tags": ["evaluation", "holdout", "threshold-tuning", "agent-evolving", "plugin"]
+}
